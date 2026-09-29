@@ -1,0 +1,49 @@
+# -*- coding: utf-8 -*-
+"""
+Channel registry — lists all supported platforms for doctor checks.
+
+TLy Reach 中国本地化渠道集：B站 / 小红书 / 知乎 / 抖音 / 快手 + 通用 web/RSS。
+"""
+
+from typing import List, Optional
+
+# Import all channels
+from .base import Channel
+from .bilibili import BilibiliChannel
+from .douyin import DouyinChannel
+from .kuaishou import KuaishouChannel
+from .rss import RSSChannel
+from .web import WebChannel
+from .xiaohongshu import XiaoHongShuChannel
+from .zhihu import ZhihuChannel
+
+ALL_CHANNELS: List[Channel] = [
+    BilibiliChannel(),
+    XiaoHongShuChannel(),
+    ZhihuChannel(),
+    DouyinChannel(),
+    KuaishouChannel(),
+    RSSChannel(),
+    WebChannel(),
+]
+
+
+def get_channel(name: str) -> Optional[Channel]:
+    """Get a channel by name."""
+    for ch in ALL_CHANNELS:
+        if ch.name == name:
+            return ch
+    return None
+
+
+def get_all_channels() -> List[Channel]:
+    """Get all registered channels."""
+    return ALL_CHANNELS
+
+
+__all__ = [
+    "Channel",
+    "ALL_CHANNELS",
+    "get_channel",
+    "get_all_channels",
+]

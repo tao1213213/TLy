@@ -1,0 +1,32 @@
+# TLy Reach
+
+> Give your AI agent eyes to see the Chinese internet. TLy Reach installs, routes, and health-checks upstream tools for 7 channels — Zhihu, Bilibili, XiaoHongShu, Douyin, Kuaishou, RSS, and any web page. One install, zero API fees.
+
+## Quick Start
+
+- [Installation Guide](https://github.com/tao1213213/TLy/blob/v1.0.0/docs/install.md): Step-by-step setup instructions for AI agents
+- [README (中文)](https://github.com/tao1213213/TLy/blob/v1.0.0/README.md): Full documentation in Chinese
+
+## Core Commands
+
+- [CLI Usage](https://github.com/tao1213213/TLy/blob/v1.0.0/docs/install.md): `tly-reach doctor --json` shows the active backend; agents then call upstream tools directly (`bili`, `yt-dlp`, `opencli`, `curl`, etc.).
+
+## Key Features
+
+- Read any URL: Zhihu questions/answers and hot list, Bilibili videos, XiaoHongShu notes, Douyin/Kuaishou share links, RSS feeds, and arbitrary web pages
+- Search/discover: Bilibili (free API / bili-cli), XiaoHongShu (OpenCLI), Zhihu hot list (free API)
+- Video metadata extraction: Douyin/Kuaishou via yt-dlp built-in extractors
+- Audio/video transcription: `tly-reach transcribe` via free Groq Whisper quota
+- Self-diagnosis: `tly-reach doctor` checks what works and what needs setup
+- Auto-installs dependencies: `tly-reach install --env=auto`
+- Browser-session / cookie auth for platforms that require login (XiaoHongShu, Bilibili SESSDATA, Zhihu z_c)
+- Zero API fees: all backends are free and open-source (bili-cli, yt-dlp, OpenCLI, Jina Reader, etc.)
+
+## Troubleshooting
+
+- [Troubleshooting Guide](https://github.com/tao1213213/TLy/blob/v1.0.0/docs/troubleshooting.md): Common issues and solutions
+
+## Optional
+
+- [SKILL.md](https://github.com/tao1213213/TLy/blob/v1.0.0/tly_reach/skill/SKILL.md): Integration guide for AI agent frameworks (OpenClaw, Claude Code, etc.)
+- Fork of Panniantong/Agent-Reach (MIT), localized for Chinese platforms
